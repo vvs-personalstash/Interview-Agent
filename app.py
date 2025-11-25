@@ -781,21 +781,5 @@ def rank_candidates():
         return jsonify({"error": f"Internal error: {str(e)}"}), 500
 
 
-@app.route("/health", methods=["GET"])
-def health():
-    return jsonify({
-        "status": "healthy",
-        "service": "Interview Agent Scoring API",
-        "version": "2.0.1",
-        "endpoints": [
-            "/score-answer",
-            "/rank-interviewers",
-            "/rank-candidates",
-            "/health"
-        ]
-    }), 200
-
-
 if __name__ == "__main__":
-    # Production deployments should use a WSGI server. Debug disabled by default.
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 80)), debug=False)
