@@ -1,0 +1,79 @@
+{
+  "info": {
+    "name": "Interview Agent Scoring API",
+    "description": "AI-powered interview evaluation system with multi-agent scoring pipeline",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Score Single Answer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": {\n    \"text\": \"Explain how a hash table works and discuss collision resolution strategies\",\n    \"difficulty\": \"medium\",\n    \"category\": \"algorithms\",\n    \"expected_length\": 200,\n    \"expected_time\": 300\n  },\n  \"answer\": \"A hash table is a data structure that uses a hash function to map keys to array indices for O(1) average-case lookup. When two keys hash to the same index (collision), we can use chaining (linked lists at each bucket) or open addressing (probing for next available slot). Common probing methods include linear probing, quadratic probing, and double hashing.\",\n  \"metadata\": {\n    \"user_id\": \"user123\",\n    \"time_taken\": 280,\n    \"timestamp\": \"2024-01-15T10:30:00Z\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/score-answer",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["score-answer"]
+        }
+      }
+    },
+    {
+      "name": "Rank Multiple Interviewers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"questions\": [\n    {\n      \"text\": \"Explain binary search algorithm\",\n      \"difficulty\": \"easy\",\n      \"category\": \"algorithms\",\n      \"expected_length\": 150,\n      \"expected_time\": 240\n    },\n    {\n      \"text\": \"Design a URL shortener service\",\n      \"difficulty\": \"hard\",\n      \"category\": \"system_design\",\n      \"expected_length\": 300,\n      \"expected_time\": 600\n    }\n  ],\n  \"interviewers\": [\n    {\n      \"id\": \"int001\",\n      \"name\": \"Alice Johnson\",\n      \"answers\": [\n        \"Binary search works on sorted arrays by repeatedly dividing the search space in half. Start with middle element, if target is smaller go left, if larger go right. Time complexity is O(log n).\",\n        \"A URL shortener needs: 1) Hash function to generate short codes, 2) Database to store mappings, 3) Redirect service, 4) Analytics tracking. Use base62 encoding for short URLs. Handle collisions with counter. Scale with consistent hashing and caching.\"\n      ]\n    },\n    {\n      \"id\": \"int002\",\n      \"name\": \"Bob Smith\",\n      \"answers\": [\n        \"Binary search is a search algorithm that finds items in sorted lists.\",\n        \"URL shortener converts long URLs to short ones using a database.\"\n      ]\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/rank-interviewers",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["rank-interviewers"]
+        }
+      }
+    },
+    {
+      "name": "Rank Candidates",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": {\n    \"text\": \"What is polymorphism in object-oriented programming?\",\n    \"difficulty\": \"medium\",\n    \"category\": \"theoretical\"\n  },\n  \"candidates\": [\n    {\n      \"id\": \"cand001\",\n      \"answer\": \"Polymorphism allows objects of different classes to be treated as objects of a common parent class. It enables method overriding and overloading, supporting code reusability and flexibility.\",\n      \"metadata\": {\"user_id\": \"user1\"}\n    },\n    {\n      \"id\": \"cand002\",\n      \"answer\": \"Polymorphism means many forms. It's when you can use different types.\",\n      \"metadata\": {\"user_id\": \"user2\"}\n    },\n    {\n      \"id\": \"cand003\",\n      \"answer\": \"Polymorphism is a core OOP principle enabling objects to take multiple forms. Types include compile-time (method overloading) and runtime (method overriding via inheritance). Example: a Shape class with Circle and Square subclasses both implementing draw() differently.\",\n      \"metadata\": {\"user_id\": \"user3\"}\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/rank-candidates",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["rank-candidates"]
+        }
+      }
+    }
+  ]
+}
+
